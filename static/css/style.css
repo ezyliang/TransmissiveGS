@@ -223,7 +223,7 @@ a.zoom { display: block; cursor: zoom-in; }
 .total-loss .katex-display { margin: 0.5em 0 0.7em; }
 
 .losses { margin-top: 6px; border-top: 1px solid var(--line); }
-.loss { display: grid; grid-template-columns: 210px minmax(0, 1.15fr) minmax(0, 1fr); gap: 4px 24px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.loss { display: grid; grid-template-columns: 180px minmax(0, 0.88fr) minmax(0, 1fr); gap: 4px 24px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .loss h4 { margin: 0; font-size: 17px; color: #000; }
 .loss p { margin: 0; font-size: 15.5px; line-height: 1.2; color: #333; }
 .loss .katex-display { margin: 0.5em 0; }
