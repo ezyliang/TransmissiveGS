@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2605.10705">Paper (arXiv)</a> &nbsp;|&nbsp; Project page &nbsp;|&nbsp; Dataset (coming soon)
+  <a href="https://arxiv.org/abs/2605.10705">Paper (arXiv)</a> &nbsp;|&nbsp; <a href="https://ezyliang.github.io/TransmissiveGS/">Project page</a> &nbsp;|&nbsp; Dataset (coming soon)
 </p>
 
 TransmissiveGS reconstructs scenes seen through transmissive surfaces such as glass. It models the scene with two
