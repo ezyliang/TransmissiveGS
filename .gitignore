@@ -1,0 +1,18 @@
+# datasets and training outputs
+/data/
+/output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# compiled extensions
+build/
+dist/
+*.so
+*.o
+
+# editors
+.vscode/
+.idea/
