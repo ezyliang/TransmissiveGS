@@ -1,5 +1,5 @@
-/* TransmissiveGS project page: scene / component pickers, split comparison, BibTeX copy.
-   The lists of scenes, components and methods come from data.js (window.TGS). */
+/* TransmissiveGS project page: scene / method pickers, split comparison, BibTeX copy.
+   The lists of scenes and methods come from data.js (window.TGS). */
 (function () {
   "use strict";
   var D = window.TGS;
@@ -11,12 +11,11 @@
     return e;
   }
 
-  /* A row of buttons of which one is selected. items: [{key, label, group}]; a separator is drawn between groups. */
+  /* A row of buttons of which one is selected. items: [{key, label}]. */
   function picker(root, items, selected, onSelect) {
     root.textContent = "";
     var buttons = {};
     items.forEach(function (item, i) {
-      if (i > 0 && item.group !== items[i - 1].group) root.appendChild(el("span", { "class": "sep", "aria-hidden": "true" }));
       var b = el("button", { type: "button", role: "tab", "aria-selected": item.key === selected ? "true" : "false" }, item.label);
       b.addEventListener("click", function () {
         for (var k in buttons) buttons[k].setAttribute("aria-selected", k === item.key ? "true" : "false");
@@ -28,27 +27,6 @@
   }
 
   function preload(urls) { urls.forEach(function (u) { new Image().src = u; }); }
-
-  /* ---------------------------------------------------------------- decomposition viewer */
-  (function () {
-    var image = document.getElementById("decomp-image"), caption = document.getElementById("decomp-caption");
-    var scene = D.decomp.scenes[0].key, map = D.decomp.maps[0].key;
-    var url = function (s, m) { return "static/images/decomp/" + s + "/" + m + ".jpg"; };
-    function show() {
-      var m = D.decomp.maps.filter(function (x) { return x.key === map; })[0];
-      var s = D.decomp.scenes.filter(function (x) { return x.key === scene; })[0];
-      image.width = s.size[0]; image.height = s.size[1];
-      image.src = url(scene, map);
-      image.alt = scene + ": " + m.label;
-      caption.innerHTML = m.caption;   /* captions are our own markup from data.js */
-    }
-    picker(document.getElementById("decomp-scenes"), D.decomp.scenes, scene, function (s) {
-      scene = s; show();
-      preload(D.decomp.maps.map(function (m) { return url(s, m.key); }));
-    });
-    picker(document.getElementById("decomp-maps"), D.decomp.maps, map, function (m) { map = m; show(); });
-    show();
-  })();
 
   /* ---------------------------------------------------------------- split comparisons */
   function comparison(kind, cfg) {

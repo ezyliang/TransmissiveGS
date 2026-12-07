@@ -1,25 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- a curved sheet of transparent, reflective glass (a glass dome) -->
+  <!-- a sphere of clear glass on a dark tile: bright at the grazing rim (Fresnel reflection), transparent in the middle -->
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e9f6ff" stop-opacity="0.95"/>
-      <stop offset="0.45" stop-color="#8fc8f4" stop-opacity="0.8"/>
-      <stop offset="1" stop-color="#2a78c8" stop-opacity="0.9"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3d70"/>
+      <stop offset="1" stop-color="#0a162b"/>
     </linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+    <radialGradient id="glass" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7cc4ff" stop-opacity="0.05"/>
+      <stop offset="0.62" stop-color="#7cc4ff" stop-opacity="0.16"/>
+      <stop offset="0.86" stop-color="#a9dbff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f2fbff" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="dome"><path d="M5 53 C5 22 17 8 32 8 C47 8 59 22 59 53 Z"/></clipPath>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8fd0ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <ellipse cx="32" cy="55.5" rx="29" ry="4.5" fill="#1b365d" opacity="0.22"/>
-  <path d="M5 53 C5 22 17 8 32 8 C47 8 59 22 59 53 Z" fill="url(#body)"/>
-  <g clip-path="url(#dome)">
-    <!-- what is seen through the glass: the far rim of the dome -->
-    <ellipse cx="32" cy="53" rx="27" ry="7" fill="#1b4f8f" opacity="0.45"/>
-    <!-- reflections on the surface -->
-    <path d="M11 44 C11 26 19 14 30 12 C22 18 17 30 17 46 Z" fill="url(#shine)"/>
-    <path d="M40 13 C48 17 53 28 54 42 L50 43 C49 30 46 20 40 13 Z" fill="#fff" opacity="0.35"/>
-  </g>
-  <path d="M5 53 C5 22 17 8 32 8 C47 8 59 22 59 53 Z" fill="none" stroke="#1b365d" stroke-width="3.6" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <ellipse cx="38" cy="44" rx="13" ry="9" fill="url(#glow)"/>
+  <circle cx="32" cy="32" r="21" fill="url(#glass)"/>
+  <path d="M17.5 30 A15 15 0 0 1 30 17.2 A19 19 0 0 0 21 31.5 Z" fill="url(#streak)"/>
+  <circle cx="41.5" cy="43" r="2.3" fill="#fff" opacity="0.85"/>
 </svg>
