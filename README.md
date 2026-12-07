@@ -130,7 +130,7 @@ transmissive surfaces):
 | garage | 24.27 | 0.723 | 0.413 | 6.54 |
 | dome | 21.01 | 0.702 | 0.232 | 4.05 |
 
-Real-world scenes, held-out test views at the resolution given above (no ground-truth normals, no object masks):
+Real-world scenes, held-out test views at the resolution given above:
 
 | Scene | PSNR | SSIM | LPIPS |
 |---|---|---|---|
