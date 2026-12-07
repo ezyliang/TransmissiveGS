@@ -26,8 +26,7 @@ OUTPUT=${2:-output/$SCENE}
 
 case "$SCENE" in
     bookshelf|car|computer|house) DATA=data/blender_far_field/$SCENE ;;
-    pyramid|garage)               DATA=data/blender_near_field/$SCENE ;;
-    dome)                         DATA=data/blender_near_field/circle ;;
+    pyramid|garage|dome)          DATA=data/blender_near_field/$SCENE ;;
     compact|facade|glazing|hatchback) DATA=data/real_world/$SCENE ;;
     *) echo "unknown scene: $SCENE" >&2; exit 1 ;;
 esac
