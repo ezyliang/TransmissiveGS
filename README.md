@@ -1,6 +1,7 @@
-<h1 align="center">TransmissiveGS</h1>
-
-<h3 align="center">Residual-Guided Disentangled Gaussian Splatting for<br>Transmissive Scene Reconstruction and Rendering</h3>
+<h2 align="center">
+  <img src="assets/title.png" height="26" align="absmiddle" alt="TransmissiveGS">: Residual-Guided Disentangled Gaussian Splatting<br>
+  for Transmissive Scene Reconstruction and Rendering
+</h2>
 
 <p align="center">
   Zhenyu Liang, Xiao Zhang, Tianchao Li, Jack C.P. Cheng, Chi-Keung Tang<br>
@@ -9,9 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2605.10705"><img src="https://img.shields.io/badge/arXiv-2605.10705-b31b1b.svg" alt="arXiv"></a>
-  <img src="https://img.shields.io/badge/NeurIPS%202026-Oral-4b44ce.svg" alt="NeurIPS 2026 Oral">
-  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-non--commercial%20research-lightgrey.svg" alt="License"></a>
+  <a href="https://arxiv.org/abs/2605.10705">Paper (arXiv)</a>
 </p>
 
 TransmissiveGS reconstructs scenes seen through transmissive surfaces such as glass. It models the scene with two
