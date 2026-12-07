@@ -1,5 +1,5 @@
 <h2 align="center">
-  <img src="assets/title.png" height="26" align="absmiddle" alt="TransmissiveGS">: Residual-Guided Disentangled Gaussian Splatting<br>
+  TransmissiveGS: Residual-Guided Disentangled Gaussian Splatting<br>
   for Transmissive Scene Reconstruction and Rendering
 </h2>
 
