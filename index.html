@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TransmissiveGS: Residual-Guided Disentangled Gaussian Splatting for Transmissive Scene Reconstruction and Rendering</title>
+  <meta name="description" content="TransmissiveGS (NeurIPS 2026 Oral) reconstructs and renders scenes with transmissive surfaces such as glass by disentangling near-field reflections from the transmitted content with a dual-Gaussian representation.">
+  <meta name="keywords" content="TransmissiveGS, Gaussian Splatting, transmissive surfaces, glass, reflection, inverse rendering, NeurIPS 2026">
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="TransmissiveGS: Residual-Guided Disentangled Gaussian Splatting for Transmissive Scene Reconstruction and Rendering">
+  <meta name="citation_author" content="Liang, Zhenyu">
+  <meta name="citation_author" content="Zhang, Xiao">
+  <meta name="citation_author" content="Li, Tianchao">
+  <meta name="citation_author" content="Cheng, Jack C.P.">
+  <meta name="citation_author" content="Tang, Chi-Keung">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS)">
+  <meta name="citation_arxiv_id" content="2605.10705">
+
+  <!-- social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TransmissiveGS: Residual-Guided Disentangled Gaussian Splatting for Transmissive Scene Reconstruction and Rendering">
+  <meta property="og:description" content="NeurIPS 2026 Oral. Disentangled reconstruction and rendering of scenes with transmissive surfaces.">
+  <meta property="og:url" content="https://ezyliang.github.io/TransmissiveGS/">
+  <meta property="og:image" content="https://ezyliang.github.io/TransmissiveGS/static/images/social_preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="static/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="static/images/favicon-180.png">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="title">
+      <img class="wordmark" src="static/images/title.png" alt="TransmissiveGS"><span class="title-rest">: Residual-Guided Disentangled Gaussian Splatting<br>
+      for Transmissive Scene Reconstruction and Rendering</span>
+    </h1>
+    <p class="authors">Zhenyu Liang, Xiao Zhang, Tianchao Li, Jack C.P. Cheng, Chi-Keung Tang</p>
+    <p class="affiliation">The Hong Kong University of Science and Technology</p>
+    <p class="venue"><span class="badge">NeurIPS 2026 Oral</span></p>
+    <nav class="buttons" aria-label="Resources">
+      <a class="btn" href="https://arxiv.org/abs/2605.10705"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13h8M9 17h8" stroke="currentColor" stroke-width="2"/></svg>Paper</a>
+      <a class="btn" href="https://github.com/ezyliang/TransmissiveGS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</a>
+      <a class="btn" href="static/pdf/TransmissiveGS_poster.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 17v4M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Poster</a>
+      <span class="btn disabled" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Dataset (coming soon)</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap teaser">
+  <a class="zoom" href="static/images/teaser.png"><img src="static/images/teaser.png" alt="Comparison of eight methods on the dome scene: rendering with PSNR, zoomed crop and normal map with MAE" width="2601" height="789"></a>
+  <p class="caption"><b>Comparison on a challenging example consisting of a hemispherical, reflective, and transmissive dome.</b>
+  We present <b>TransmissiveGS</b>, the <i>first</i> Gaussian Splatting framework that achieves both accurate transmissive surface
+  reconstruction (MAE&deg; &darr;) and photorealistic inverse rendering (PSNR &uarr;) in non-planar transmissive scenes featuring
+  near-field reflections and visible transmitted content behind the transmissive surface, without requiring any geometry prior.</p>
+</section>
+
+<section class="wrap" id="abstract">
+  <h2>Abstract</h2>
+  <p class="abstract">Transmissive scenes are ubiquitous in daily life, yet reconstructing and rendering them remains highly
+  challenging due to the inherent entanglement between near-field reflections from the surrounding environment on the
+  transmissive surface, and the transmitted content of the scene behind it. This coupling gives rise to dual surface
+  geometries and dual radiance components within each observation, posing ambiguities for standard methods. We present
+  TransmissiveGS, a novel framework for disentangled reconstruction and rendering of transmissive scenes. Specifically, we
+  model the scene with a dual-Gaussian representation and introduce a deferred shading function to jointly render the two
+  Gaussian components. To separate reflection and transmission, we exploit the inherent multi-view inconsistency of
+  reflections and leverage the residuals from reconstructing multi-view consistent content as cues for disentangled
+  geometry and appearance modeling. We further propose a reflection light field that enables high-fidelity estimation of
+  near-field reflections. During training, we introduce a high-frequency regularization to preserve fine details. We also
+  contribute a new synthetic dataset for evaluating transmissive surface reconstruction. Experiments on both synthetic and
+  real-world scenes demonstrate that TransmissiveGS consistently outperforms prior Gaussian Splatting-based methods in both
+  reconstruction and rendering quality for transmissive scenes.</p>
+</section>
+
+<section class="wrap" id="motivation">
+  <h2>Problem Definition &amp; Motivation</h2>
+
+  <div class="problem">
+    <h3><span class="ring">1</span>Reconstruction challenge of transmissive surfaces</h3>
+    <p>A single set of Gaussians tends to fit the scene behind the glass, because that content is consistent across views.
+    The transmissive surface itself is then left incomplete or distorted.</p>
+    <div class="figrow four">
+      <figure><img loading="lazy" src="static/images/problem/facade_input.jpg" alt="Facade scene, input view (glass curtain wall)"><figcaption>Input view</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/problem/facade_2dgs_normal.jpg" alt="Facade scene, normal map of the same view reconstructed by 2DGS"><figcaption>Normal by 2DGS</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/problem/house_input.jpg" alt="House scene, input view"><figcaption>Input view</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/problem/house_2dgs_normal.png" alt="House scene, normal map of the same view reconstructed by 2DGS"><figcaption>Normal by 2DGS</figcaption></figure>
+    </div>
+  </div>
+
+  <hr class="soft">
+
+  <div class="problem">
+    <h3><span class="ring">2</span>Entanglement problem of reflection and transmission</h3>
+    <p>Each pixel observes a mixture of the radiance reflected by the transmissive surface and the radiance transmitted
+    from the scene behind it. The two components and their two surface geometries have to be recovered separately.</p>
+    <div class="entangle">
+      <figure><img loading="lazy" src="static/images/problem/computer_observation.png" alt="Computer scene, observation"><figcaption>Observation</figcaption></figure>
+      <span class="sym">=</span>
+      <div class="group refl">
+        <figure><img loading="lazy" src="static/images/problem/computer_reflected.png" alt="Computer scene, reflected radiance"><figcaption>Reflected<br>radiance</figcaption></figure>
+        <figure><img loading="lazy" src="static/images/problem/computer_transmissive_surface.png" alt="Computer scene, normal map of the transmissive surface"><figcaption>Transmissive<br>surface</figcaption></figure>
+      </div>
+      <span class="sym">+</span>
+      <div class="group trans">
+        <figure><img loading="lazy" src="static/images/problem/computer_transmitted.png" alt="Computer scene, transmitted radiance"><figcaption>Transmitted<br>radiance</figcaption></figure>
+        <figure><img loading="lazy" src="static/images/problem/computer_transmitted_surface.png" alt="Computer scene, normal map of the surfaces behind the transmissive surface"><figcaption>Transmitted<br>surface</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <hr class="soft">
+
+  <div class="problem">
+    <h3><span class="ring">3</span>Parallax error of near-field reflections</h3>
+    <p>An environment map assumes that illumination comes from infinity. For nearby objects this assumption leads to
+    parallax errors and blurred reflections, even when the surface normals are accurate.</p>
+    <div class="figrow four">
+      <figure><img loading="lazy" src="static/images/problem/compact_gt.jpg" alt="Compact scene: ground truth"><figcaption>Ground truth</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/problem/compact_normal.png" alt="Compact scene, same view: reconstructed normal map"><figcaption>Reconstructed normal</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/problem/compact_environment_map.jpg" alt="Compact scene, same view: rendered with an environment map"><figcaption>Environment map</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/problem/compact_light_field.jpg" alt="Compact scene, same view: rendered with the reflection light field (ours)"><figcaption>Ours</figcaption></figure>
+    </div>
+  </div>
+
+  <p class="significance"><b>TransmissiveGS is the first Gaussian Splatting framework</b> that achieves both
+  <b>accurate reconstruction of transmissive surfaces</b> and <b>photorealistic inverse rendering</b> in non-planar
+  transmissive scenes with near-field reflections, <b>without any geometry prior</b>.</p>
+</section>
+
+<section class="wrap" id="method">
+  <h2>Method</h2>
+  <a class="zoom" href="static/images/framework.png"><img class="wide" loading="lazy" src="static/images/framework.png" alt="Pipeline of TransmissiveGS in three stages" width="2400" height="1610"></a>
+  <p class="caption"><b>Pipeline of TransmissiveGS.</b> The scene is modeled with two sets of 2D Gaussians, the scattering
+  Gaussians <span class="math">G<sub>scat</sub></span> and the reflection Gaussians <span class="math">G<sub>refl</sub></span>, which are trained in three stages.</p>
+  <div class="stages">
+    <div class="stage s1"><h4>Stage I &middot; Scattering Gaussian reconstruction</h4>
+      <p>The scattering Gaussians are trained to reconstruct the multi-view consistent scene content. What they cannot
+      explain is left in the residual <span class="math">r = I<sub>GT</sub> &minus; I<sub>scat</sub></span>.</p></div>
+    <div class="stage s2"><h4>Stage II &middot; Residual-guided reflection Gaussian reconstruction</h4>
+      <p>The reflection Gaussians are initialized from the scattering Gaussians. The residual signal, together with an
+      environment map, jointly supervises them to recover the geometry of reflective and transmissive surfaces.</p></div>
+    <div class="stage s3"><h4>Stage III &middot; Reflection light field and deferred shading</h4>
+      <p>With the geometry frozen, a reflection light field is trained to capture near-field, view-dependent reflections.
+      The final image is a deferred shading composition of the scattering image and the reflection image.</p></div>
+  </div>
+  <div class="equation">
+    <span class="math">I = <span class="up">(1</span> &minus; R<span class="up">)</span>&thinsp;I<sub>scat</sub> + R&thinsp;I<sub>refl</sub></span>,
+    <span class="eq-gap"></span>
+    <span class="math">I<sub>refl</sub> = F&thinsp;<span class="up">&Phi;</span><sub>refl</sub><span class="up">(</span><b>x</b><sup>refl</sup>, &omega;<sub>r</sub><span class="up">)</span></span>
+  </div>
+  <p class="eq-note">The two components are composited per pixel with the reflectivity map <span class="math">R</span>. The first term accounts for
+  the transmitted and scattered light, the second for the surface reflection, which is obtained by querying the reflection
+  light field <span class="math"><span class="up">&Phi;</span><sub>refl</sub></span> at the surface point <span class="math"><b>x</b><sup>refl</sup></span> along the reflection direction <span class="math">&omega;<sub>r</sub></span>.</p>
+</section>
+
+<section class="wrap" id="decomposition">
+  <h2>Disentangled Reconstruction</h2>
+  <p class="lead">TransmissiveGS separates every view into what is transmitted from behind the surface and what is reflected
+  by it, and reconstructs both surface geometries. Select a scene and a component.</p>
+  <div class="picker" id="decomp-scenes" role="tablist" aria-label="Scene"></div>
+  <div class="picker maps" id="decomp-maps" role="tablist" aria-label="Component"></div>
+  <figure class="viewer" id="decomp-viewer">
+    <img id="decomp-image" alt="">
+    <figcaption id="decomp-caption"></figcaption>
+  </figure>
+</section>
+
+<section class="wrap" id="rendering">
+  <h2>Comparison of Photorealistic Rendering</h2>
+  <p class="lead">Select a scene and a method to compare with. Move the pointer over the image, or drag on a touch screen, to move the split.</p>
+  <div class="picker" id="color-scenes" role="tablist" aria-label="Scene"></div>
+  <div class="picker maps" id="color-methods" role="tablist" aria-label="Method"></div>
+  <div class="compare" id="color-compare"></div>
+</section>
+
+<section class="wrap" id="geometry">
+  <h2>Comparison of Transmissive Surface Reconstruction</h2>
+  <p class="lead">Normal maps of the reconstructed surfaces. Select a scene and a method to compare with.</p>
+  <div class="picker" id="normal-scenes" role="tablist" aria-label="Scene"></div>
+  <div class="picker maps" id="normal-methods" role="tablist" aria-label="Method"></div>
+  <div class="compare" id="normal-compare"></div>
+</section>
+
+<section class="wrap" id="results">
+  <h2>Quantitative Results</h2>
+  <h3 class="table-title">Photorealistic rendering quality</h3>
+  <div class="table-scroll"><table class="results">
+<thead>
+<tr><th></th>
+<th colspan="7" class="group-right">Blender Synthesis Scenes</th>
+<th colspan="4">Real World Scenes</th>
+</tr>
+<tr><th>Method</th><th>bookshelf</th><th>car</th><th>computer</th><th>house</th><th>garage</th><th>pyramid</th><th class="group-right">dome</th><th>compact</th><th>facade</th><th>glazing</th><th>hatchback</th></tr>
+</thead>
+<tbody>
+<tr><th class="metric" colspan="12"><span>PSNR &uarr;</span></th></tr>
+<tr><td class="method">3DGS</td><td class="orange">36.21</td><td>32.84</td><td>35.48</td><td class="yellow">33.55</td><td>23.56</td><td class="yellow">32.81</td><td class="yellow group-right">20.80</td><td class="orange">29.52</td><td>23.88</td><td>27.70</td><td class="yellow">26.50</td></tr>
+<tr><td class="method">2DGS</td><td class="yellow">35.76</td><td>32.56</td><td>35.25</td><td>33.08</td><td>23.23</td><td>31.95</td><td class="group-right">20.28</td><td class="yellow">29.43</td><td class="yellow">24.44</td><td>26.60</td><td>26.43</td></tr>
+<tr><td class="method">GaussianShader</td><td>28.51</td><td>16.88</td><td>22.88</td><td>17.12</td><td>17.09</td><td>19.72</td><td class="group-right">13.60</td><td>28.37</td><td>22.60</td><td>27.68</td><td>25.72</td></tr>
+<tr><td class="method">Ref-Gaussian</td><td>35.64</td><td class="orange">34.68</td><td class="yellow">35.55</td><td>31.73</td><td class="yellow">23.58</td><td class="orange">33.09</td><td class="orange group-right">20.94</td><td>28.83</td><td>22.76</td><td class="yellow">27.73</td><td>26.24</td></tr>
+<tr><td class="method">Ref-GS</td><td>27.51</td><td>17.60</td><td>22.33</td><td>16.84</td><td>17.79</td><td>24.08</td><td class="group-right">14.73</td><td>29.42</td><td class="orange">24.51</td><td>27.26</td><td class="orange">26.54</td></tr>
+<tr><td class="method">EnvGS</td><td>34.79</td><td class="yellow">32.92</td><td class="orange">35.83</td><td class="orange">33.62</td><td class="orange">23.64</td><td>31.82</td><td class="group-right">20.44</td><td>27.64</td><td>24.22</td><td class="orange">28.92</td><td>23.74</td></tr>
+<tr class="ours"><td class="method">TransmissiveGS</td><td class="red">37.19</td><td class="red">34.74</td><td class="red">36.93</td><td class="red">34.31</td><td class="red">24.35</td><td class="red">33.49</td><td class="red group-right">21.22</td><td class="red">29.65</td><td class="red">24.69</td><td class="red">29.16</td><td class="red">26.79</td></tr>
+</tbody>
+<tbody>
+<tr><th class="metric" colspan="12"><span>SSIM &uarr;</span></th></tr>
+<tr><td class="method">3DGS</td><td class="orange">0.983</td><td class="yellow">0.963</td><td>0.976</td><td>0.958</td><td>0.730</td><td class="yellow">0.940</td><td class="orange group-right">0.721</td><td class="orange">0.889</td><td>0.896</td><td>0.910</td><td class="orange">0.845</td></tr>
+<tr><td class="method">2DGS</td><td>0.981</td><td class="orange">0.966</td><td class="yellow">0.980</td><td class="yellow">0.961</td><td>0.729</td><td>0.932</td><td class="group-right">0.678</td><td class="yellow">0.887</td><td class="orange">0.901</td><td>0.902</td><td>0.843</td></tr>
+<tr><td class="method">GaussianShader</td><td>0.946</td><td>0.854</td><td>0.917</td><td>0.767</td><td>0.517</td><td>0.531</td><td class="group-right">0.214</td><td>0.882</td><td>0.841</td><td>0.909</td><td>0.837</td></tr>
+<tr><td class="method">Ref-Gaussian</td><td>0.980</td><td>0.961</td><td>0.978</td><td class="orange">0.966</td><td class="yellow">0.735</td><td class="orange">0.943</td><td class="yellow group-right">0.720</td><td>0.869</td><td>0.863</td><td>0.913</td><td>0.827</td></tr>
+<tr><td class="method">Ref-GS</td><td>0.944</td><td>0.865</td><td>0.916</td><td>0.787</td><td>0.562</td><td>0.588</td><td class="group-right">0.245</td><td class="yellow">0.887</td><td class="yellow">0.899</td><td class="yellow">0.916</td><td class="orange">0.845</td></tr>
+<tr><td class="method">EnvGS</td><td class="yellow">0.982</td><td>0.958</td><td class="orange">0.981</td><td>0.953</td><td class="orange">0.739</td><td>0.937</td><td class="group-right">0.697</td><td>0.825</td><td>0.878</td><td class="red">0.919</td><td>0.764</td></tr>
+<tr class="ours"><td class="method">TransmissiveGS</td><td class="red">0.985</td><td class="red">0.970</td><td class="red">0.983</td><td class="red">0.971</td><td class="red">0.746</td><td class="red">0.946</td><td class="red group-right">0.731</td><td class="red">0.891</td><td class="red">0.904</td><td class="orange">0.917</td><td class="red">0.852</td></tr>
+</tbody>
+<tbody>
+<tr><th class="metric" colspan="12"><span>LPIPS &darr;</span></th></tr>
+<tr><td class="method">3DGS</td><td class="orange">0.031</td><td class="orange">0.035</td><td class="yellow">0.025</td><td class="orange">0.035</td><td class="yellow">0.439</td><td class="orange">0.076</td><td class="orange group-right">0.244</td><td class="orange">0.164</td><td>0.089</td><td class="yellow">0.089</td><td>0.201</td></tr>
+<tr><td class="method">2DGS</td><td class="yellow">0.033</td><td>0.041</td><td class="red">0.022</td><td class="yellow">0.039</td><td>0.447</td><td>0.092</td><td class="group-right">0.281</td><td>0.179</td><td class="orange">0.087</td><td>0.108</td><td>0.210</td></tr>
+<tr><td class="method">GaussianShader</td><td>0.092</td><td>0.182</td><td>0.113</td><td>0.257</td><td>0.687</td><td>0.584</td><td class="group-right">0.700</td><td class="yellow">0.168</td><td>0.131</td><td>0.099</td><td class="orange">0.197</td></tr>
+<tr><td class="method">Ref-Gaussian</td><td>0.036</td><td class="yellow">0.038</td><td>0.027</td><td>0.043</td><td class="orange">0.431</td><td>0.082</td><td class="yellow group-right">0.246</td><td>0.206</td><td>0.111</td><td>0.098</td><td>0.231</td></tr>
+<tr><td class="method">Ref-GS</td><td>0.094</td><td>0.182</td><td>0.123</td><td>0.256</td><td>0.602</td><td>0.551</td><td class="group-right">0.707</td><td>0.169</td><td class="yellow">0.088</td><td>0.091</td><td class="red">0.196</td></tr>
+<tr><td class="method">EnvGS</td><td>0.048</td><td>0.051</td><td>0.031</td><td>0.053</td><td>0.449</td><td class="yellow">0.078</td><td class="group-right">0.263</td><td>0.240</td><td class="yellow">0.088</td><td class="orange">0.084</td><td>0.289</td></tr>
+<tr class="ours"><td class="method">TransmissiveGS</td><td class="red">0.029</td><td class="red">0.033</td><td class="red">0.022</td><td class="red">0.033</td><td class="red">0.418</td><td class="red">0.072</td><td class="red group-right">0.218</td><td class="red">0.158</td><td class="red">0.085</td><td class="red">0.081</td><td class="orange">0.197</td></tr>
+</tbody>
+</table></div>
+  <h3 class="table-title">Transmissive surface reconstruction (normal MAE&deg; &darr;)</h3>
+  <div class="table-scroll"><table class="results narrow">
+<thead>
+<tr><th>Method</th><th>bookshelf</th><th>car</th><th>computer</th><th>house</th><th>garage</th><th>pyramid</th><th class="group-right">dome</th><th>Average</th></tr>
+</thead>
+<tbody>
+<tr><td class="method">3DGS</td><td>56.41</td><td>41.45</td><td>48.80</td><td>46.46</td><td>42.15</td><td>47.35</td><td class="group-right">51.64</td><td>47.75</td></tr>
+<tr><td class="method">2DGS</td><td>37.59</td><td class="yellow">19.98</td><td>43.89</td><td>59.61</td><td class="yellow">33.93</td><td class="yellow">33.41</td><td class="group-right">56.94</td><td>40.76</td></tr>
+<tr><td class="method">GaussianShader</td><td>44.43</td><td>30.96</td><td>42.51</td><td>55.08</td><td>45.29</td><td>45.03</td><td class="group-right">47.61</td><td>44.42</td></tr>
+<tr><td class="method">Ref-Gaussian</td><td class="yellow">13.39</td><td class="orange">5.91</td><td class="yellow">42.09</td><td class="yellow">44.05</td><td class="orange">28.76</td><td class="orange">17.57</td><td class="yellow group-right">39.89</td><td class="orange">27.38</td></tr>
+<tr><td class="method">Ref-GS</td><td class="orange">8.10</td><td>23.95</td><td class="orange">22.83</td><td class="orange">20.52</td><td>49.63</td><td>42.42</td><td class="orange group-right">30.59</td><td class="yellow">28.29</td></tr>
+<tr class="ours"><td class="method">TransmissiveGS</td><td class="red">7.38</td><td class="red">5.50</td><td class="red">4.57</td><td class="red">12.72</td><td class="red">7.01</td><td class="red">6.53</td><td class="red group-right">8.50</td><td class="red">7.46</td></tr>
+</tbody>
+</table></div>
+  <p class="legend"><span class="sw red"></span>best <span class="sw orange"></span>second best <span class="sw yellow"></span>third best</p>
+</section>
+
+<section class="wrap" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bibtex">
+    <button type="button" id="copy-bibtex" aria-label="Copy BibTeX">Copy</button>
+<pre id="bibtex-text">@inproceedings{liang2026transmissivegs,
+  title     = {TransmissiveGS: Residual-Guided Disentangled Gaussian Splatting for Transmissive Scene Reconstruction and Rendering},
+  author    = {Liang, Zhenyu and Zhang, Xiao and Li, Tianchao and Cheng, Jack C.P. and Tang, Chi-Keung},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>The layout of this page is inspired by the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>
+    and the <a href="https://nerfies.github.io">Nerfies</a> project page.</p>
+  </div>
+</footer>
+
+<script src="static/js/data.js"></script>
+<script src="static/js/main.js"></script>
+</body>
+</html>
