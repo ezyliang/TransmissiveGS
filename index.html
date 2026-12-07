@@ -263,7 +263,7 @@
         </div>
       </div>
       <div class="part-col">
-        <svg class="diagram rays" viewBox="0 0 560 396" role="img" aria-label="A viewing ray is reflected at the surface. Only with the correct normal does the reflection direction look up the radiance of the environment map that matches the residual. The gradient flows from the residual back to the normal.">
+        <svg class="diagram rays" viewBox="0 0 560 420" role="img" aria-label="A viewing ray is reflected at the surface. Only with the correct normal does the reflection direction look up the radiance of the environment map that matches the residual. The gradient flows from the residual back to the normal.">
           <defs>
             <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker>
             <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fd0"/></marker>
@@ -300,33 +300,35 @@
           <text x="416" y="237" font-size="17" fill="#1f6fd0">correct normal</text>
           <line x1="372" y1="256" x2="408" y2="256" stroke="#8a929c" stroke-width="2" stroke-dasharray="6 5"/>
           <text x="416" y="261" font-size="17" fill="#6d7680">wrong normal</text>
+          <g transform="translate(0 24)">
           <!-- chain: normal -> direction -> lookup -> reflection -> residual -->
-          <g font-size="16" fill="#4a5560" text-anchor="middle">
-            <text x="60" y="318">residual</text><text x="170" y="318">reflection</text><text x="280" y="318">lookup</text><text x="390" y="318">direction</text><text x="500" y="318">normal</text>
+            <g font-size="16" fill="#4a5560" text-anchor="middle">
+              <text x="60" y="318">residual</text><text x="170" y="318">reflection</text><text x="280" y="318">lookup</text><text x="390" y="318">direction</text><text x="500" y="318">normal</text>
+            </g>
+            <g stroke-width="1.6">
+              <rect x="22" y="324" width="76" height="32" rx="6" fill="#eceff3" stroke="#1a1a1a"/>
+              <rect x="132" y="324" width="76" height="32" rx="6" fill="#e3effd" stroke="#1f6fd0"/>
+              <rect x="242" y="324" width="76" height="32" rx="6" fill="#eceff3" stroke="#1a1a1a"/>
+              <rect x="352" y="324" width="76" height="32" rx="6" fill="#eceff3" stroke="#1a1a1a"/>
+              <rect x="462" y="324" width="76" height="32" rx="6" fill="#e3effd" stroke="#1f6fd0"/>
+            </g>
+            <g font-size="20" text-anchor="middle">
+              <text class="mb" x="60" y="346">r</text>
+              <text class="m" x="170" y="346" fill="#1f6fd0">I<tspan class="mr" dy="4.2" font-size="14">refl</tspan></text>
+              <text class="m" x="280" y="346">E<tspan class="mr">(</tspan>&omega;<tspan dy="4.2" font-size="14">r</tspan><tspan class="mr" dy="-4.2">)</tspan></text>
+              <text class="m" x="390" y="346">&omega;<tspan dy="4.2" font-size="14">r</tspan></text>
+              <text class="mb" x="500" y="346" fill="#1f6fd0">n<tspan class="mr" dy="4.2" font-size="14">refl</tspan></text>
+            </g>
+            <g stroke="#1a1a1a" stroke-width="1.8">
+              <line x1="130" y1="340" x2="101" y2="340" marker-end="url(#ah-ink)"/>
+              <line x1="240" y1="340" x2="211" y2="340" marker-end="url(#ah-ink)"/>
+              <line x1="350" y1="340" x2="321" y2="340" marker-end="url(#ah-ink)"/>
+              <line x1="460" y1="340" x2="431" y2="340" marker-end="url(#ah-ink)"/>
+              <path d="M60 356v24h440v-21" fill="none" stroke-dasharray="6 4" marker-end="url(#ah-ink)"/>
+            </g>
+            <rect x="218" y="368" width="124" height="24" fill="#fff"/>
+            <text x="280" y="385" font-size="16" text-anchor="middle" fill="#1a1a1a">Gradient flow</text>
           </g>
-          <g stroke-width="1.6">
-            <rect x="22" y="324" width="76" height="32" rx="6" fill="#eceff3" stroke="#1a1a1a"/>
-            <rect x="132" y="324" width="76" height="32" rx="6" fill="#e3effd" stroke="#1f6fd0"/>
-            <rect x="242" y="324" width="76" height="32" rx="6" fill="#eceff3" stroke="#1a1a1a"/>
-            <rect x="352" y="324" width="76" height="32" rx="6" fill="#eceff3" stroke="#1a1a1a"/>
-            <rect x="462" y="324" width="76" height="32" rx="6" fill="#e3effd" stroke="#1f6fd0"/>
-          </g>
-          <g font-size="20" text-anchor="middle">
-            <text class="mb" x="60" y="346">r</text>
-            <text class="m" x="170" y="346" fill="#1f6fd0">I<tspan class="mr" dy="4.2" font-size="14">refl</tspan></text>
-            <text class="m" x="280" y="346">E<tspan class="mr">(</tspan>&omega;<tspan dy="4.2" font-size="14">r</tspan><tspan class="mr" dy="-4.2">)</tspan></text>
-            <text class="m" x="390" y="346">&omega;<tspan dy="4.2" font-size="14">r</tspan></text>
-            <text class="mb" x="500" y="346" fill="#1f6fd0">n<tspan class="mr" dy="4.2" font-size="14">refl</tspan></text>
-          </g>
-          <g stroke="#1a1a1a" stroke-width="1.8">
-            <line x1="130" y1="340" x2="101" y2="340" marker-end="url(#ah-ink)"/>
-            <line x1="240" y1="340" x2="211" y2="340" marker-end="url(#ah-ink)"/>
-            <line x1="350" y1="340" x2="321" y2="340" marker-end="url(#ah-ink)"/>
-            <line x1="460" y1="340" x2="431" y2="340" marker-end="url(#ah-ink)"/>
-            <path d="M60 356v24h440v-21" fill="none" stroke-dasharray="6 4" marker-end="url(#ah-ink)"/>
-          </g>
-          <rect x="218" y="368" width="124" height="24" fill="#fff"/>
-          <text x="280" y="385" font-size="16" text-anchor="middle" fill="#1a1a1a">Gradient flow</text>
         </svg>
       </div>
     </div>
