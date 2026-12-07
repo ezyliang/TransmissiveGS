@@ -71,6 +71,7 @@ figcaption .katex { font-size: 1.05em; }
 
 .authors { margin: 0 0 6px; font-size: 21px; color: var(--ink); }
 .authors a, .authors a:visited { color: inherit; }
+.authors a + a { margin-left: 0.35em; }   /* a little more room between the names */
 .authors a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 .affiliation { margin: 0 0 12px; font-size: 18px; color: var(--ink); }
